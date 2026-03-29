@@ -1,0 +1,31 @@
+# Core
+fastapi>=0.104.0
+uvicorn>=0.24.0
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+httpx>=0.25.0
+python-dotenv>=1.0.0
+
+# Inference
+ollama>=0.3.0
+
+# Retrieval
+chromadb>=0.4.22
+sentence-transformers>=2.2.2
+
+# Agent
+pyyaml>=6.0.1
+jinja2>=3.1.2
+
+# Evaluation & Metrics
+numpy>=1.24.0
+prometheus-client>=0.19.0
+
+# Observability
+structlog>=23.2.0
+python-json-logger>=2.0.7
+
+# Testing
+pytest>=7.4.0
+pytest-asyncio>=0.23.0
+pytest-cov>=4.1.0
