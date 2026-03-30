@@ -1,0 +1,29 @@
+# Model configuration for Ollama-based inference
+inference:
+  provider: ollama
+  base_url: ${OLLAMA_BASE_URL:-http://localhost:11434}
+  model: ${OLLAMA_MODEL:-llama3.1:8b}
+  temperature: 0.7
+  top_p: 0.9
+  max_tokens: 2048
+  timeout_seconds: 120
+  retry:
+    max_retries: 3
+    initial_delay: 1.0
+    backoff_factor: 2.0
+
+embedding:
+  provider: ollama
+  model: ${OLLAMA_EMBEDDING_MODEL:-llama3.1:8b}
+  dimensions: 4096
+  batch_size: 32
+
+generation:
+  system_prompt: |
+    You are an intelligent AI assistant with access to tools and a knowledge base.
+    When answering questions:
+    1. Search the knowledge base for relevant context first
+    2. Use available tools when needed
+    3. Provide clear, structured answers
+    4. Cite sources when using retrieved information
+    5. If uncertain, say so rather than hallucinating
