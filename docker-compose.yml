@@ -1,0 +1,25 @@
+version: "3.8"
+
+services:
+  agent:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+      - OLLAMA_MODEL=llama3.1:8b
+      - CHROMA_PERSIST_DIR=/app/data/chroma
+      - FEEDBACK_STORE_PATH=/app/data/feedback
+      - LOG_LEVEL=INFO
+      - EVAL_ENABLED=true
+    volumes:
+      - agent_data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health/ready"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+volumes:
+  agent_data:
