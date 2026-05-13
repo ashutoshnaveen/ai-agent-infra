@@ -1,0 +1,38 @@
+# Agent configuration
+agent:
+  max_iterations: 10
+  max_tool_calls_per_iteration: 3
+  planning_enabled: true
+  memory_window_size: 20
+  stop_on_tool_error: false
+
+tools:
+  enabled:
+    - knowledge_search
+    - code_executor
+    - web_search
+    - calculator
+  timeout_seconds: 30
+
+retrieval:
+  top_k: 5
+  rerank_enabled: true
+  rerank_top_k: 3
+  similarity_threshold: 0.6
+  chunk_size: 512
+  chunk_overlap: 64
+
+evaluation:
+  enabled: true
+  sample_rate: 1.0
+  metrics:
+    - relevance
+    - completeness
+    - latency
+    - tool_usage_efficiency
+
+feedback:
+  enabled: true
+  store_path: ./data/feedback
+  batch_size: 50
+  flush_interval_seconds: 300
